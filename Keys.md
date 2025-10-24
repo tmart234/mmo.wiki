@@ -13,3 +13,8 @@
 * Purpose: GS signs JoinRequest and Heartbeats; VS uses this to detect rogue/forged GS messages.
 * Files (per GS host): keys/gs_ed25519.pk8 (private), keys/gs_ed25519.pub (public).
 * Lifetime: Long-lived per host, but you can rotate (new GS identity) anytime.
+
+### (Optional later) GS mTLS cert (short-lived SVID)
+* Lives on: GS (issued by VS CA)
+* Used for Transport mTLS VS↔GS
+* VS uses public half
