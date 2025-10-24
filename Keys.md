@@ -1,4 +1,4 @@
-### ## VS signing key (Ed25519)
+### VS signing key (Ed25519)
 * Purpose: Signs PlayTickets and ProtectedReceipts so clients can prove gameplay is valid.
 * Files: keys/vs_ed25519.pk8 (private), keys/vs_ed25519.pub (public).
 * Who trusts it: Clients and GSs (to verify VS signatures).
