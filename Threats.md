@@ -1,0 +1,5 @@
+- GS Lying after the fact: GS could tell the player “you lost because your ping sucked,” or “you didn't earn that item,” even if they did
+- Player Lying after the fact: "kill you with 100000000 damage"
+- Input forgery / speedhack / rewind: malicious client might send nonsense inputs (“I teleported 50m in 1 frame”) or replay old valid inputs
+- Fake GS problem (client-side view): A cheater could run a fake “GS” on their own box and claim “yeah VS said I was valid, trust me bro,” and just give themselves god mode
+- Tampered GS runtime: GS binary passed the initial sw_hash check, but then someone hot-patched memory
