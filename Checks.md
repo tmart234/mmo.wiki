@@ -24,9 +24,14 @@ Detect tampering or liveness loss instantly; ensure protected outcomes are autho
 * Every gameplay input from client → GS MUST include: the last PlayTicket (or (ticket_counter, sig_vs)), a per-client tick_id / nonce
 
 
-# Client ↔ GS authoritative outcomes
-Goal: make cheating detectable after the fact, without involving VS on every frame.
-* GS returns SignedOutcome to the client every tick: Client stores these (or rolling hashes of them)
-* GS periodically batches and asks VS for a ProtectedReceipt
-* lightweight kid (key ID) to sigs: Attach which VS signing key was used
-  * Lets us rotate vs_sk without breaking old proofs
+# Client ↔ GS Trust Pipeline
+## Client ↔ GS Preruntime (session setup / joining a match)
+Goal: convince the client “this GS is legit right now.”
+* GS forwards latest PlayTicket to the client: client verify sig_vs on the ticket using vs_pub and that this ticket’s session_id will be referenced in all gameplay messages from this GS
+## Client ↔ GS Runtime (authoritative outcomes + player input)
+Check that not_before_ms <= now <= not_after_ms (ticket is still fresh).
+Goal: both sides produce artifacts that can be audited later if someone cries foul.
+* GS → Client authoritative results: GS returns SignedOutcome to the client every tick. Client stores these (or rolling hashes of them)
+* Periodic ProtectedReceipt from VS: Every so often (not every tick, but maybe once every N seconds or at match milestones), GS sends VS SignedOutcomes + per-client inputs. VS replies with a short ProtectedReceipt, signed with vs_sk
+* Key ID / rotation: All VS signatures (PlayTicket, ProtectedReceipt) include or reference a small kid
+  
